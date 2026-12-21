@@ -1,5 +1,6 @@
 #ifndef SUSPECT_H
 #define SUSPECT_H
+
 #include "Character.h"
 #include "Clue.h"
 #include <map>
@@ -9,10 +10,9 @@ class Suspect : public Character {
 private:
     std::string job;
     std::string alibi;
-    Clue* testimony;        // what they tell you, or NULL
+    Clue* testimony;        
     bool testimonyGiven;
-    std::map<std::string, std::string> reactions;   // clue id -> reaction
-
+    std::map<std::string, std::string> reactions;   
 public:
     Suspect(std::string name, std::string job, std::string description,
             std::string alibi, Clue* testimony = NULL);
