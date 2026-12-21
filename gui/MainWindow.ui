@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>760</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>980</width><height>640</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>The Missing Piton Cup</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QDialog, QMessageBox { background: #12262f; }
+QWidget { color: #e6e1d3; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; }
+
+QFrame#startCard, QFrame#resultCard, QFrame#sidePanel, QFrame#headerBar, QFrame#logFrame {
+    background: #1a333e; border: 1px solid #29495a; border-radius: 10px;
+}
+
+QLabel#titleLabel { font-family: Georgia, "DejaVu Serif", serif; font-size: 30pt; font-weight: 700; color: #e0b03a; }
+QLabel#subtitleLabel { font-family: Georgia, "DejaVu Serif", serif; font-size: 12pt; font-style: italic; color: #9fd3c7; }
+QLabel#taglineLabel { color: #b8c6c4; }
+QLabel#statsLabel { color: #93a9ae; }
+QLabel#caseTitleLabel { font-family: Georgia, "DejaVu Serif", serif; font-size: 14pt; font-weight: 700; color: #e0b03a; }
+QLabel#locationNameLabel { font-family: Georgia, "DejaVu Serif", serif; font-size: 15pt; font-weight: 700; color: #f2ead8; }
+QLabel#cluesLabel { background: #23434f; border-radius: 9px; padding: 3px 10px; color: #9fd3c7; font-weight: 600; }
+QLabel#resultTitle { font-family: Georgia, "DejaVu Serif", serif; font-size: 28pt; font-weight: 700; }
+QLabel#resultTitle[outcome="win"] { color: #7ccf8f; }
+QLabel#resultTitle[outcome="lose"] { color: #e07a6c; }
+QLabel#resultSubtitle { font-size: 12pt; color: #e0b03a; font-weight: 600; }
+QLabel[role="section"] { color: #9fd3c7; font-weight: 700; font-size: 9pt; }
+QLabel[role="muted"] { color: #93a9ae; }
+
+QPushButton {
+    background: #23434f; border: 1px solid #315a6b; border-radius: 7px;
+    padding: 8px 14px; color: #e6e1d3;
+}
+QPushButton:hover { background: #2b5262; }
+QPushButton:pressed { background: #1d3843; }
+QPushButton:focus { border-color: #e0b03a; }
+QPushButton:disabled { color: #5f777d; background: #183039; border-color: #22404b; }
+QPushButton[variant="primary"] { background: #e0b03a; color: #23190a; border: 1px solid #e0b03a; font-weight: 700; }
+QPushButton[variant="primary"]:hover { background: #ecc35c; }
+QPushButton[variant="primary"]:disabled { background: #1d3843; color: #6f878c; border-color: #29495a; }
+QPushButton[variant="danger"] { background: #b7443a; color: #fff6ef; border: 1px solid #b7443a; font-weight: 700; }
+QPushButton[variant="danger"]:hover { background: #cb5548; }
+QPushButton[variant="ghost"] { background: transparent; color: #93a9ae; border: 1px solid #29495a; }
+QPushButton[variant="ghost"]:hover { color: #e6e1d3; border-color: #3d6577; }
+
+QLineEdit, QComboBox {
+    background: #10222a; border: 1px solid #315a6b; border-radius: 7px; padding: 7px 9px;
+    selection-background-color: #e0b03a; selection-color: #23190a;
+}
+QLineEdit:focus, QComboBox:focus { border-color: #e0b03a; }
+QComboBox::drop-down { border: none; width: 24px; }
+QComboBox QAbstractItemView { background: #1a333e; border: 1px solid #315a6b; selection-background-color: #2b5262; }
+
+QListWidget { background: #10222a; border: 1px solid #29495a; border-radius: 8px; padding: 4px; outline: none; }
+QListWidget::item { padding: 7px 8px; border-radius: 5px; }
+QListWidget::item:hover { background: #1c3742; }
+QListWidget::item:selected { background: #2b5262; color: #f2d48a; }
+
+QTextBrowser { background: #10222a; border: 1px solid #29495a; border-radius: 8px; padding: 6px; }
+QTextBrowser#logView, QTextBrowser#caseView {
+    background: #efe3c8; color: #2b2419; border: 1px solid #c9b88f; border-radius: 4px;
+    padding: 14px 18px; font-family: Georgia, "DejaVu Serif", serif; font-size: 11pt;
+    selection-background-color: #d9c38c;
+}
+
+QTabWidget::pane { border: none; top: -1px; }
+QTabBar::tab { background: transparent; color: #93a9ae; padding: 8px 14px; border-bottom: 2px solid transparent; }
+QTabBar::tab:hover { color: #e6e1d3; }
+QTabBar::tab:selected { color: #e0b03a; border-bottom: 2px solid #e0b03a; }
+
+QProgressBar {
+    background: #10222a; border: 1px solid #315a6b; border-radius: 6px;
+    text-align: center; color: #e6e1d3; font-weight: 600; min-height: 16px;
+}
+QProgressBar::chunk { background: #4f9e8e; border-radius: 5px; }
+QProgressBar[low="true"]::chunk { background: #c8533f; }
+
+QSplitter::handle { background: transparent; width: 8px; }
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: #3d6577; border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #3d6577; border-radius: 4px; min-width: 30px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: none; }
+QTextBrowser#logView QScrollBar::handle:vertical, QTextBrowser#caseView QScrollBar::handle:vertical { background: #c9b88f; }
+QToolTip { background: #1a333e; color: #e6e1d3; border: 1px solid #315a6b; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="leftMargin"><number>14</number></property>
+    <property name="topMargin"><number>14</number></property>
+    <property name="rightMargin"><number>14</number></property>
+    <property name="bottomMargin"><number>14</number></property>
+    <item>
+     <widget class="QStackedWidget" name="stack">
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- ============ Page 0: start screen ============ -->
+      <widget class="QWidget" name="startPage">
+       <layout class="QVBoxLayout" name="startPageLayout">
+        <item>
+         <spacer name="startTopSpacer">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="startRow">
+          <item>
+           <spacer name="startLeftSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="startCard">
+            <property name="minimumSize"><size><width>540</width><height>0</height></size></property>
+            <property name="maximumSize"><size><width>600</width><height>16777215</height></size></property>
+            <layout class="QVBoxLayout" name="startCardLayout">
+             <property name="spacing"><number>12</number></property>
+             <property name="leftMargin"><number>40</number></property>
+             <property name="topMargin"><number>36</number></property>
+             <property name="rightMargin"><number>40</number></property>
+             <property name="bottomMargin"><number>32</number></property>
+             <item>
+              <widget class="QLabel" name="titleLabel">
+               <property name="text"><string>The Missing Piton Cup</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="wordWrap"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="subtitleLabel">
+               <property name="text"><string>A detective mystery in Soufrière, Saint Lucia</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="taglineLabel">
+               <property name="text"><string>The night before the beach volleyball final, the lights go out, a storm rolls in and the trophy vanishes. You have 12 hours to prove who took it.</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="wordWrap"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="startCardGap">
+               <property name="orientation"><enum>Qt::Vertical</enum></property>
+               <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+               <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="nameLabel">
+               <property name="text"><string>Your name, detective</string></property>
+               <property name="role" stdset="0"><string>section</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="nameEdit">
+               <property name="placeholderText"><string>Holmes</string></property>
+               <property name="maxLength"><number>30</number></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="playButton">
+               <property name="text"><string>Open the case</string></property>
+               <property name="variant" stdset="0"><string>primary</string></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+               <property name="default"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="startSecondaryRow">
+               <item>
+                <widget class="QPushButton" name="howToButton">
+                 <property name="text"><string>How to play</string></property>
+                 <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="quitButton">
+                 <property name="text"><string>Exit</string></property>
+                 <property name="variant" stdset="0"><string>ghost</string></property>
+                 <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="statsLabel">
+               <property name="text"><string>Cases solved: 0     Best score: 0</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="startRightSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="startBottomSpacer">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ============ Page 1: the investigation ============ -->
+      <widget class="QWidget" name="gamePage">
+       <layout class="QVBoxLayout" name="gamePageLayout" stretch="0,1">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>0</number></property>
+        <property name="topMargin"><number>0</number></property>
+        <property name="rightMargin"><number>0</number></property>
+        <property name="bottomMargin"><number>0</number></property>
+        <item>
+         <widget class="QFrame" name="headerBar">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Maximum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+          </property>
+          <layout class="QHBoxLayout" name="headerLayout">
+           <property name="spacing"><number>14</number></property>
+           <property name="leftMargin"><number>16</number></property>
+           <property name="topMargin"><number>10</number></property>
+           <property name="rightMargin"><number>16</number></property>
+           <property name="bottomMargin"><number>10</number></property>
+           <item>
+            <widget class="QLabel" name="caseTitleLabel">
+             <property name="text"><string>The Missing Piton Cup</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="detectiveLabel">
+             <property name="text"><string>Detective Holmes</string></property>
+             <property name="role" stdset="0"><string>muted</string></property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="headerSpacer">
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+             <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="hoursCaption">
+             <property name="text"><string>Time left</string></property>
+             <property name="role" stdset="0"><string>muted</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QProgressBar" name="hoursBar">
+             <property name="minimumSize"><size><width>220</width><height>0</height></size></property>
+             <property name="maximum"><number>12</number></property>
+             <property name="value"><number>12</number></property>
+             <property name="format"><string>%v of 12 hours</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="cluesLabel">
+             <property name="text"><string>0 clues</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSplitter" name="mainSplitter">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="childrenCollapsible"><bool>false</bool></property>
+
+          <!-- Left: where you are and what you can do -->
+          <widget class="QFrame" name="sidePanel">
+           <property name="minimumSize"><size><width>250</width><height>0</height></size></property>
+           <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+           <layout class="QVBoxLayout" name="sidePanelLayout">
+            <property name="spacing"><number>8</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>16</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>16</number></property>
+            <item>
+             <widget class="QLabel" name="locationSection">
+              <property name="text"><string>You are at</string></property>
+              <property name="role" stdset="0"><string>section</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="locationNameLabel">
+              <property name="text"><string>The Beach Court</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="locationDescLabel">
+              <property name="text"><string>Description</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+              <property name="role" stdset="0"><string>muted</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="searchButton">
+              <property name="text"><string>Search this place (2 hours)</string></property>
+              <property name="variant" stdset="0"><string>primary</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="sideGap1">
+              <property name="orientation"><enum>Qt::Vertical</enum></property>
+              <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="travelSection">
+              <property name="text"><string>Travel somewhere else</string></property>
+              <property name="role" stdset="0"><string>section</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QListWidget" name="travelList">
+              <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+              <property name="wordWrap"><bool>true</bool></property>
+              <property name="toolTip"><string>Double-click a place to go there</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="travelButton">
+              <property name="text"><string>Go there (1 hour)</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="sideGap2">
+              <property name="orientation"><enum>Qt::Vertical</enum></property>
+              <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="accuseButton">
+              <property name="text"><string>Make an accusation</string></property>
+              <property name="variant" stdset="0"><string>danger</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="leaveButton">
+              <property name="text"><string>Leave the case</string></property>
+              <property name="variant" stdset="0"><string>ghost</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Middle: the case log, styled like a paper file -->
+          <widget class="QFrame" name="logFrame">
+           <layout class="QVBoxLayout" name="logFrameLayout">
+            <property name="spacing"><number>8</number></property>
+            <property name="leftMargin"><number>14</number></property>
+            <property name="topMargin"><number>14</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>14</number></property>
+            <item>
+             <widget class="QLabel" name="logSection">
+              <property name="text"><string>Investigation log</string></property>
+              <property name="role" stdset="0"><string>section</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTextBrowser" name="logView">
+              <property name="openLinks"><bool>false</bool></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Right: notebook, suspects and the case file -->
+          <widget class="QTabWidget" name="sideTabs">
+           <property name="minimumSize"><size><width>300</width><height>0</height></size></property>
+           <property name="currentIndex"><number>0</number></property>
+           <widget class="QWidget" name="notebookTab">
+            <attribute name="title"><string>Notebook</string></attribute>
+            <layout class="QVBoxLayout" name="notebookLayout">
+             <property name="spacing"><number>8</number></property>
+             <property name="leftMargin"><number>0</number></property>
+             <property name="topMargin"><number>10</number></property>
+             <property name="rightMargin"><number>0</number></property>
+             <property name="bottomMargin"><number>0</number></property>
+             <item>
+              <widget class="QListWidget" name="notebookList"/>
+             </item>
+             <item>
+              <widget class="QTextBrowser" name="clueDetail">
+               <property name="maximumSize"><size><width>16777215</width><height>170</height></size></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="suspectsTab">
+            <attribute name="title"><string>Suspects</string></attribute>
+            <layout class="QVBoxLayout" name="suspectsLayout">
+             <property name="spacing"><number>8</number></property>
+             <property name="leftMargin"><number>0</number></property>
+             <property name="topMargin"><number>10</number></property>
+             <property name="rightMargin"><number>0</number></property>
+             <property name="bottomMargin"><number>0</number></property>
+             <item>
+              <widget class="QListWidget" name="suspectList">
+               <property name="maximumSize"><size><width>16777215</width><height>200</height></size></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="suspectDetail">
+               <property name="text"><string>Pick someone to question.</string></property>
+               <property name="wordWrap"><bool>true</bool></property>
+               <property name="role" stdset="0"><string>muted</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="questionButton">
+               <property name="text"><string>Question them (1 hour)</string></property>
+               <property name="variant" stdset="0"><string>primary</string></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="suspectGap">
+               <property name="orientation"><enum>Qt::Vertical</enum></property>
+               <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+               <property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="showClueSection">
+               <property name="text"><string>Show them a clue</string></property>
+               <property name="role" stdset="0"><string>section</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="clueCombo"/>
+             </item>
+             <item>
+              <widget class="QPushButton" name="showClueButton">
+               <property name="text"><string>Show clue (free during an interview)</string></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="showClueHint">
+               <property name="text"><string/></property>
+               <property name="wordWrap"><bool>true</bool></property>
+               <property name="role" stdset="0"><string>muted</string></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="suspectBottomSpacer">
+               <property name="orientation"><enum>Qt::Vertical</enum></property>
+               <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="caseTab">
+            <attribute name="title"><string>Case file</string></attribute>
+            <layout class="QVBoxLayout" name="caseLayout">
+             <property name="leftMargin"><number>0</number></property>
+             <property name="topMargin"><number>10</number></property>
+             <property name="rightMargin"><number>0</number></property>
+             <property name="bottomMargin"><number>0</number></property>
+             <item>
+              <widget class="QTextBrowser" name="caseView"/>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ============ Page 2: result ============ -->
+      <widget class="QWidget" name="resultPage">
+       <layout class="QVBoxLayout" name="resultPageLayout">
+        <item>
+         <spacer name="resultTopSpacer">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>30</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="resultRow">
+          <item>
+           <spacer name="resultLeftSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="resultCard">
+            <property name="minimumSize"><size><width>560</width><height>0</height></size></property>
+            <property name="maximumSize"><size><width>680</width><height>16777215</height></size></property>
+            <layout class="QVBoxLayout" name="resultCardLayout">
+             <property name="spacing"><number>12</number></property>
+             <property name="leftMargin"><number>36</number></property>
+             <property name="topMargin"><number>30</number></property>
+             <property name="rightMargin"><number>36</number></property>
+             <property name="bottomMargin"><number>28</number></property>
+             <item>
+              <widget class="QLabel" name="resultTitle">
+               <property name="text"><string>Case closed</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="outcome" stdset="0"><string>win</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="resultSubtitle">
+               <property name="text"><string>Score</string></property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+               <property name="wordWrap"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextBrowser" name="resultBody">
+               <property name="minimumSize"><size><width>0</width><height>260</height></size></property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="resultButtons">
+               <item>
+                <widget class="QPushButton" name="menuButton">
+                 <property name="text"><string>Back to the agency</string></property>
+                 <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="playAgainButton">
+                 <property name="text"><string>Play again</string></property>
+                 <property name="variant" stdset="0"><string>primary</string></property>
+                 <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="resultRightSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="resultBottomSpacer">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>30</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <tabstops>
+  <tabstop>nameEdit</tabstop>
+  <tabstop>playButton</tabstop>
+  <tabstop>howToButton</tabstop>
+  <tabstop>quitButton</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

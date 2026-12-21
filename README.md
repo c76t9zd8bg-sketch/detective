@@ -19,7 +19,29 @@ The right person with a weak clue costs you 2 hours. If time runs out, you have 
 
 Your score is 100, plus 10 for every hour you have left.
 
-## How to run it
+## Desktop version (Qt)
+
+There is now a windowed version built with Qt Widgets. The layouts are in
+`gui/MainWindow.ui` and `gui/AccuseDialog.ui`, so you can open and edit them in Qt Designer
+(or the Design mode in Qt Creator). The game classes in `src/` are shared with the terminal version.
+
+![Screenshot](docs/screenshot.png)
+
+**With Qt Creator:** File > Open File or Project, pick `CMakeLists.txt` (or `detective_gui.pro`),
+choose a kit, then run the `detective_gui` target.
+
+**From the command line:**
+
+```bash
+cmake -S . -B build
+cmake --build build
+./build/detective_gui
+```
+
+Works with Qt 6 or Qt 5.15. On Windows, run `windeployqt build/detective_gui.exe` to copy the
+Qt DLLs next to the exe so you can share it.
+
+## How to run the terminal version
 
 You need a C++ compiler such as g++.
 
@@ -38,10 +60,13 @@ On Windows, run `detective.exe` instead.
 - `Location` - a place with hidden clues
 - `Case` - holds the locations, suspects and clues, and checks accusations
 - `Story` - builds The Missing Piton Cup
-- `Game` - the menus and main loop
+- `Game` - the menus and main loop for the terminal version
+- `gui/MainWindow` - the Qt window (same rules as `Game`, with buttons instead of typed menus)
+- `gui/AccuseDialog` - the pop-up for choosing a suspect and a clue
 
 ## Technologies
 
 - C++11 (`iostream`, `string`, `vector`, `map`)
+- Qt Widgets, Qt Designer and CMake for the desktop version
 - g++
 - Git and GitHub
