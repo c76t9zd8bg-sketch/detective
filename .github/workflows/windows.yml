@@ -23,13 +23,25 @@ jobs:
         run: |
           cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --target detective_gui
+
       - name: Package
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item build/detective_gui.exe dist/
-          windeployqt --release --no-translations dist/detective_gui.exe
-          Copy-Item "$env:VCToolsRedistDir\x64\Microsoft.VC143.CRT\*.dll" dist/
+
+          $deploy = Get-Command windeployqt -ErrorAction SilentlyContinue
+          if ($deploy) { $deploy = $deploy.Source } else { $deploy = "$env:QT_ROOT_DIR\bin\windeployqt.exe" }
+          & $deploy --release --no-translations dist/detective_gui.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $redist = "$env:VCToolsRedistDir\x64"
+          if ($env:VCToolsRedistDir -and (Test-Path $redist)) {
+            $crt = Get-ChildItem $redist -Directory -Filter "Microsoft.VC*.CRT" | Select-Object -First 1
+            if ($crt) { Copy-Item "$($crt.FullName)\*.dll" dist/ }
+          }
+          Get-ChildItem dist
+          exit 0
 
       - uses: actions/upload-artifact@v4
         with:
